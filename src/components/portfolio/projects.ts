@@ -3,7 +3,7 @@ export type Project = { name: string; language: string; when: string; descriptio
 export const projects: Project[] = [
   {
     name: 'Repro', language: 'wip', when: 'Dec 2026 – present', href: 'https://repro-beta.vercel.app',
-    description: 'Records failed AI-agent runs and replays them exactly, then turns the bad step into a regression eval for CI.',
+    description: 'Repro is an early-stage developer tool that helps teams reproduce failures in AI agents. It records a production agent run, including model responses, tool calls, time and randomness, and replays it deterministically up to the step that failed. From there it generates a regression test that fails on the buggy version and passes once the issue is fixed.',
   },
   {
     name: 'Stock Screener', language: 'Python', when: 'Sep 2026 – present', href: 'https://github.com/Coded-To-The-Max/StockScreener',
