@@ -18,7 +18,7 @@ export const projects: Project[] = [
     description: 'A Chrome extension for habit tracking, streaks, progress visualization, and reminders, with AI-powered insights to help reflect on routines and adjust goals.',
   },
   {
-    name: 'CollegeGuide', language: 'TypeScript', when: 'Sep 2025 – present', href: 'https://collegeguide.tech',
+    name: 'CollegeGuide', language: 'TypeScript', when: 'Sep 2025 – present', href: 'https://github.com/Coded-To-The-Max/CollegeGuide',
     description: 'A nonprofit AI-powered platform that makes college admissions more accessible to high school students, with personalized guidance, college tracking, and accounts. Refined with feedback from early beta testers.',
   },
 ];
