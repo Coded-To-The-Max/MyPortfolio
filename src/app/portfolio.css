@@ -107,3 +107,14 @@ html:has(.k-page),html:has(.k-page) body{background:#f7f7f5}
 @media (prefers-reduced-motion:reduce){.ihl-dot,.ihl-label,.ihl-hover{transition:none}.k-title-grid{display:none}}
 .k-card{--color-border:#e2e2de}
 .k-card .bg-background{background:#f7f7f5!important}
+
+/* Consistent layout across pages */
+html:has(.k-page){scrollbar-gutter:stable}
+.k-title{border-bottom:0;padding-bottom:0}
+.k-title-band{margin-bottom:0}
+.k-divider{text-align:center;color:var(--mute);font-size:18px;line-height:1;margin:18px 0 26px;user-select:none}
+.k-card{margin-inline:-24px}
+.k-entry p:last-child,.k-post p:not(.k-meta){color:#3a3a3a;font-size:14.5px;line-height:1.7}
+.k-post p:not(.k-meta){margin-bottom:14px}
+.k-divider + div .k-card,.k-divider + * .k-card{margin-top:-22px}
+.k-divider{font-size:26px;color:#8a8a86}

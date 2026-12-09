@@ -5,7 +5,7 @@ import { PageTitle } from '@/components/portfolio/page-title';
 import { BlurFade } from '@/components/ui/blur-fade';
 import { MagicCard } from '@/components/ui/magic-card';
 
-export const metadata: Metadata = { title: 'Projects | Max Zhou' };
+export const metadata: Metadata = { title: 'projects | max zhou' };
 
 export default function ProjectsPage() {
   return <div className="k-page">
