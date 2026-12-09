@@ -30,6 +30,3 @@ export const projects = [
   },
 ];
 
-export const gallery = projects.map(project => ({
-  image: project.symbol, title: project.name, detail: project.category,
-}));
