@@ -15,6 +15,6 @@ export const projects: Project[] = [
   },
   {
     name: 'CollegeGuide', language: 'TypeScript', when: 'Sep 2025 – present', href: 'https://github.com/Coded-To-The-Max/CollegeGuide',
-    description: 'A nonprofit AI-powered platform that makes college admissions more accessible to high school students, with personalized guidance, college tracking, and accounts. Refined with feedback from early beta testers.',
+    description: 'A nonprofit AI-powered platform that makes college admissions more accessible to high school students, with personalized guidance, college tracking, and accounts. Refined with feedback from early beta testers. Built with Vercel for the frontend, Heroku for the backend, and Supabase for the database.',
   },
 ];

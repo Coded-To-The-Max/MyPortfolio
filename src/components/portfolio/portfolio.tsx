@@ -2,7 +2,9 @@
 
 import { InteractiveHoverLink } from '@/components/ui/interactive-hover-link';
 import { useEffect, useState } from 'react';
-import { SiCplusplus, SiJavascript, SiPython, SiReact, SiThreedotjs, SiTypescript } from 'react-icons/si';
+import { SiClaude, SiCplusplus, SiCursor, SiGit, SiGooglegemini, SiJavascript, SiPython, SiReact, SiSupabase, SiThreedotjs, SiTypescript, SiVercel } from 'react-icons/si';
+import { BiLogoHeroku } from 'react-icons/bi';
+import { BsOpenai } from 'react-icons/bs';
 import LogoLoopJs from '@/components/LogoLoop';
 import type { ComponentType } from 'react';
 
@@ -18,6 +20,14 @@ const stack = [
   { node: <SiReact />, title: 'react', href: 'https://react.dev' },
   { node: <SiThreedotjs />, title: 'three.js', href: 'https://threejs.org' },
   { node: <SiCplusplus />, title: 'c++', href: 'https://isocpp.org' },
+  { node: <SiGit />, title: 'git', href: 'https://git-scm.com' },
+  { node: <SiSupabase />, title: 'supabase', href: 'https://supabase.com' },
+  { node: <BiLogoHeroku />, title: 'heroku', href: 'https://www.heroku.com' },
+  { node: <SiVercel />, title: 'vercel', href: 'https://vercel.com' },
+  { node: <BsOpenai />, title: 'codex', href: 'https://openai.com/codex' },
+  { node: <SiGooglegemini />, title: 'gemini', href: 'https://gemini.google.com' },
+  { node: <SiClaude />, title: 'claude', href: 'https://claude.ai' },
+  { node: <SiCursor />, title: 'cursor', href: 'https://cursor.com' },
 ];
 
 export function Portfolio() {
