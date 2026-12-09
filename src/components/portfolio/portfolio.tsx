@@ -2,7 +2,7 @@
 
 import { InteractiveHoverLink } from '@/components/ui/interactive-hover-link';
 import { useEffect, useState } from 'react';
-import { SiClaude, SiCplusplus, SiCursor, SiGit, SiGooglegemini, SiJavascript, SiPython, SiReact, SiSupabase, SiThreedotjs, SiTypescript, SiVercel } from 'react-icons/si';
+import { SiAnimedotjs, SiArduino, SiCss, SiGithub, SiHtml5, SiNumpy, SiPandas, SiTailwindcss, SiVite, SiClaude, SiCplusplus, SiCursor, SiGit, SiGooglegemini, SiJavascript, SiPython, SiReact, SiSupabase, SiThreedotjs, SiTypescript, SiVercel } from 'react-icons/si';
 import { BiLogoHeroku } from 'react-icons/bi';
 import { BsOpenai } from 'react-icons/bs';
 
@@ -23,7 +23,16 @@ const stack = [
   { node: <SiReact />, title: 'react', href: 'https://react.dev' },
   { node: <SiThreedotjs />, title: 'three.js', href: 'https://threejs.org' },
   { node: <SiCplusplus />, title: 'c++', href: 'https://isocpp.org' },
+  { node: <SiHtml5 />, title: 'html', href: 'https://developer.mozilla.org/docs/Web/HTML' },
+  { node: <SiCss />, title: 'css', href: 'https://developer.mozilla.org/docs/Web/CSS' },
+  { node: <SiTailwindcss />, title: 'tailwind css', href: 'https://tailwindcss.com' },
+  { node: <SiAnimedotjs />, title: 'anime.js', href: 'https://animejs.com' },
+  { node: <SiPandas />, title: 'pandas', href: 'https://pandas.pydata.org' },
+  { node: <SiNumpy />, title: 'numpy', href: 'https://numpy.org' },
+  { node: <SiVite />, title: 'vite', href: 'https://vite.dev' },
+  { node: <SiArduino />, title: 'arduino', href: 'https://www.arduino.cc' },
   { node: <SiGit />, title: 'git', href: 'https://git-scm.com' },
+  { node: <SiGithub />, title: 'github', href: 'https://github.com' },
   { node: <SiSupabase />, title: 'supabase', href: 'https://supabase.com' },
   { node: <BiLogoHeroku />, title: 'heroku', href: 'https://www.heroku.com' },
   { node: <SiVercel />, title: 'vercel', href: 'https://vercel.com' },
