@@ -2,14 +2,13 @@ import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 import './portfolio.css';
-import './featured-images.css';
 
 export const metadata: Metadata = {
   title: 'Max Zhou | Developer Portfolio',
   description: 'Projects and engineering work by developer Max Zhou.',
   icons: {
-    icon: [{ url: '/favicon-m-v2.svg', type: 'image/svg+xml' }],
-    shortcut: '/favicon.ico?v=2',
+    icon: [{ url: '/favicon-zhou.svg', type: 'image/svg+xml' }],
+    shortcut: '/favicon-zhou.svg',
   },
 };
 

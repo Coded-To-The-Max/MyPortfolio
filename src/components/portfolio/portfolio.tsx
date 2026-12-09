@@ -1,135 +1,45 @@
 'use client';
 
-import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { education, skills, userInfo } from '@/lib/data';
-import { projects } from './projects';
-import { BackgroundVideo } from './background-video';
-import { LoadingScreen } from './loading-screen';
+import { InteractiveHoverLink } from '@/components/ui/interactive-hover-link';
+import { useEffect, useState } from 'react';
+import { SiCplusplus, SiJavascript, SiPython, SiReact, SiThreedotjs, SiTypescript } from 'react-icons/si';
+import LogoLoopJs from '@/components/LogoLoop';
+import type { ComponentType } from 'react';
 
-const GITHUB = `https://github.com/${userInfo.githubUsername}`;
-const LINKEDIN = 'https://www.linkedin.com/in/max-zhou-0282b3431';
-const roles = ['Developer', 'Creative', 'Founder', 'Builder'];
-const nav = [{ label: 'Home', id: 'hero' }, { label: 'Work', id: 'projects' }];
+// LogoLoop ships as untyped JS; describe the props this page uses.
+const LogoLoop = LogoLoopJs as unknown as ComponentType<Record<string, unknown>>;
+import { HandsCanvas } from './hands-canvas';
+import { SiteNav } from './site-nav';
+
+const stack = [
+  { node: <SiPython />, title: 'python', href: 'https://www.python.org' },
+  { node: <SiTypescript />, title: 'typescript', href: 'https://www.typescriptlang.org' },
+  { node: <SiJavascript />, title: 'javascript', href: 'https://developer.mozilla.org/docs/Web/JavaScript' },
+  { node: <SiReact />, title: 'react', href: 'https://react.dev' },
+  { node: <SiThreedotjs />, title: 'three.js', href: 'https://threejs.org' },
+  { node: <SiCplusplus />, title: 'c++', href: 'https://isocpp.org' },
+];
 
 export function Portfolio() {
-  const reducedMotion = useReducedMotion();
-  const [ready, setReady] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [role, setRole] = useState(0);
-  const [active, setActive] = useState('hero');
-  const [scrolled, setScrolled] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const motionOff = !ready || !!reducedMotion || paused;
-  const complete = useCallback(() => {
-    setLoading(false);
-    try { sessionStorage.setItem('portfolio-intro-seen', '1'); } catch { /* Storage can be unavailable in private sessions. */ }
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(media.matches);
+    const onChange = () => setReduced(media.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, []);
 
-  useEffect(() => {
-    setReady(true);
-    let seen = false;
-    try { seen = sessionStorage.getItem('portfolio-intro-seen') === '1'; } catch { /* Intro still works without storage. */ }
-    if (!seen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !window.location.hash) setLoading(true);
-  }, []);
-  useEffect(() => {
-    if (reducedMotion) complete();
-  }, [reducedMotion, complete]);
-  useEffect(() => {
-    if (motionOff || loading) return;
-    const interval = setInterval(() => setRole(index => (index + 1) % roles.length), 2000);
-    return () => clearInterval(interval);
-  }, [motionOff, loading]);
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 100);
-      const current = [...nav].reverse().find(item => {
-        const element = document.getElementById(item.id);
-        return element && element.getBoundingClientRect().top <= window.innerHeight * 0.4;
-      });
-      if (current) setActive(current.id);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-  useEffect(() => {
-    if (!ready || loading || motionOff) return;
-    let disposed = false;
-    let cleanup: (() => void) | undefined;
-    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
-      if (disposed) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const context = gsap.context(() => {
-        gsap.from('.p-name', { opacity: 0, y: 50, duration: 1.2, ease: 'power3.out' });
-        gsap.from('.p-blur-in', { opacity: 0, y: 20, duration: 1, stagger: 0.1, delay: 0.3, ease: 'power3.out' });
-        gsap.to('.p-marquee-track', { xPercent: -50, duration: 40, repeat: -1, ease: 'none' });
-      }, root);
-      cleanup = () => context.revert();
-    });
-    return () => { disposed = true; cleanup?.(); };
-  }, [ready, loading, motionOff]);
-  const reveal = motionOff ? {} : {
-    initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: '-60px' }, transition: { duration: 0.8 },
-  };
-
-  return <div className={`portfolio ${motionOff ? 'p-motion-off' : ''}`} ref={root}>
-    <AnimatePresence>{loading && <LoadingScreen onComplete={complete} />}</AnimatePresence>
-    <div ref={node => { node?.toggleAttribute('inert', loading); }}>
-      <a href="#projects" className="p-skip">Skip to projects</a>
-      <header className={`p-header ${scrolled ? 'is-scrolled' : ''}`}>
-        <nav aria-label="Primary navigation" className="p-nav">
-          <a href="#hero" className="p-logo" aria-label="Max Zhou, home"><span>MZ</span></a>
-          <span className="p-nav-divider" />
-          {nav.map(item => <a key={item.id} href={`#${item.id}`} className={active === item.id ? 'is-active' : ''} aria-current={active === item.id ? 'location' : undefined}>{item.label}</a>)}
-          <span className="p-nav-divider" />
-          <a className="p-say-hi" href={GITHUB} target="_blank" rel="noreferrer">Say hi <span aria-hidden="true">↗</span></a>
-        </nav>
-      </header>
-      <main>
-        <section id="hero" className="p-hero">
-          <BackgroundVideo paused={motionOff} />
-          <div className="p-hero-content">
-            <p className="p-eyebrow p-blur-in">Collection ’26</p>
-            <h1 className="p-name">Max Zhou</h1>
-            <p className="p-role p-blur-in">A <span key={role}>{roles[role]}</span> with a curious mind.</p>
-            <p className="p-hero-description p-blur-in">Building useful software at the intersection of everyday problems and creative possibilities.</p>
-            <div className="p-hero-education p-blur-in">{education.map(item => <div className="p-hero-education-card" key={item.school}><Image src="/images/boston-university-logo.png" alt="Boston University logo" width={64} height={64} className="p-hero-education-logo" /><div className="p-hero-education-text"><span className="p-hero-education-label">Education</span><strong>{item.school}</strong><span>{item.field} · {item.period}</span></div></div>)}</div>
-            <div className="p-actions p-blur-in"><a className="p-button p-button-solid" href="#projects">See works <span aria-hidden="true">↗</span></a><a className="p-button" href="mailto:maxliyang.zhou@gmail.com">Reach out… <span aria-hidden="true">↗</span></a><a className="p-button p-icon-button" href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="Max Zhou on LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"/></svg></a></div>
-          </div>
-          <a href="#projects" className="p-scroll"><span>Scroll to explore</span><i /></a>
-          <span className="p-hero-note">Independent ideas.<br />Thoughtfully built.</span>
-          <button className="p-motion-toggle" onClick={() => setPaused(value => !value)} aria-pressed={paused} disabled={ready && !!reducedMotion}>{ready && reducedMotion ? 'Reduced motion' : paused ? 'Play motion' : 'Pause motion'} <span aria-hidden="true">{motionOff ? '▷' : 'Ⅱ'}</span></button>
-        </section>
-
-        <section className="p-section p-works" id="projects">
-          <div className="p-container">
-            <motion.div className="p-section-heading" {...reveal}><div><p className="p-eyebrow">Selected work</p><h2>Featured <em>projects</em></h2><p>A few ideas I’ve taken from curiosity to code.</p></div><a className="p-button p-small" href={`${GITHUB}?tab=repositories`} target="_blank" rel="noreferrer">All repositories <span aria-hidden="true">↗</span></a></motion.div>
-            <div className="p-work-grid">{projects.map((project, index) => <motion.article className={`p-work-card p-work-${index}`} key={project.name} {...reveal}>
-              <a href={project.href} target={project.href.startsWith('#') ? undefined : '_blank'} rel={project.href.startsWith('#') ? undefined : 'noreferrer'} className="p-work-visual" aria-label={`View ${project.name}`}>
-                <Image src={project.image} alt={`${project.name} project symbol`} fill quality={90} sizes="(max-width: 700px) 95vw, 55vw" />
-                <span className="p-work-hover"><span>View <em>{project.name}</em> ↗</span></span>
-              </a>
-              <div className="p-work-copy"><div><p>{project.category}</p><h3><a href={project.href} target="_blank" rel="noreferrer">{project.name}</a></h3></div><span className="p-work-arrow" aria-hidden="true">↗</span><p className="p-work-description">{project.description}</p><span className="p-work-stack">{project.stack}</span></div>
-            </motion.article>)}</div>
-          </div>
-        </section>
-
-
-        <section className="p-section p-toolkit" id="skills"><div className="p-container">
-          <motion.div className="p-stats" {...reveal}><div><strong>{String(projects.length).padStart(2, '0')}</strong><span>Featured projects</span></div><div><strong>{String(skills.length).padStart(2, '0')}</strong><span>Tools in my toolkit</span></div></motion.div>
-          <div className="p-skills" aria-label="Technical skills">{skills.map(skill => <span key={skill.name}>{skill.name}</span>)}</div>
-        </div></section>
-      </main>
-      <footer className="p-footer" id="contact">
-        <BackgroundVideo paused={motionOff} flipped />
-        <div className="p-marquee" aria-hidden="true"><div className="p-marquee-track">{Array.from({ length: 10 }, (_, i) => <span key={i}>Building the future <em>•</em> </span>)}</div></div>
-        <div className="p-footer-content"><p className="p-eyebrow">Have something in mind?</p><h2>Let’s make it <em>happen.</em></h2><a className="p-button p-button-solid" href={GITHUB} target="_blank" rel="noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a></div>
-        <div className="p-footer-bar p-container"><a className="p-footer-name" href="#hero">Max Zhou</a><p>© {new Date().getFullYear()} Max Zhou</p><a href={GITHUB} target="_blank" rel="noreferrer">GitHub ↗</a><a href="#hero">Back to top ↑</a></div>
-      </footer>
-    </div>
+  return <div className="k-page">
+    <section className="k-hero">
+      <HandsCanvas paused={reduced} />
+      <SiteNav />
+      <div className="k-copy">
+        <h1><span>the best way to predict the future</span>is to invent it.</h1>
+        <p className="k-sub">cs @ boston university, class of 2030</p>
+        <div className="k-cta"><InteractiveHoverLink href="/projects">see my work</InteractiveHoverLink></div>
+      </div>
+      <div className="k-stack"><LogoLoop logos={stack} speed={40} direction="left" logoHeight={22} gap={56} labels="inline" pauseOnHover scaleOnHover fadeOut ariaLabel="Languages and tools" /></div>
+    </section>
   </div>;
 }
