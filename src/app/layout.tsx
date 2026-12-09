@@ -4,7 +4,7 @@ import './globals.css';
 import './portfolio.css';
 
 export const metadata: Metadata = {
-  title: 'max zhou | developer portfolio',
+  title: 'max zhou • developer portfolio',
   description: 'Projects and engineering work by developer Max Zhou.',
   icons: {
     icon: [{ url: '/favicon-zhou.svg', type: 'image/svg+xml' }],

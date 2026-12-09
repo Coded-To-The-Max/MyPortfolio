@@ -5,7 +5,7 @@ import { PageTitle } from '@/components/portfolio/page-title';
 import { BlurFade } from '@/components/ui/blur-fade';
 import { ScrollProgress } from '@/components/ui/scroll-progress';
 
-export const metadata: Metadata = { title: 'blog | max zhou' };
+export const metadata: Metadata = { title: 'blog • max zhou' };
 
 export default function BlogPage() {
   return <div className="k-page">
